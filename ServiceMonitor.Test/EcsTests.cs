@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Amazon;
 using Amazon.ECS;
 using Amazon.ECS.Model;
+using Amazon.Runtime;
 using ServiceMonitor.AWS;
 using Xunit;
 using Task = System.Threading.Tasks.Task;
@@ -31,6 +33,11 @@ namespace ServiceMonitor.Test
 
         private class FakeEcsClient : AmazonECSClient
         {
+            public FakeEcsClient()
+                : base(new BasicAWSCredentials("test", "test"), RegionEndpoint.USEast1)
+            {
+            }
+
             public readonly List<string> Calls = new List<string>();
             public CancellationToken ExpectedToken;
 

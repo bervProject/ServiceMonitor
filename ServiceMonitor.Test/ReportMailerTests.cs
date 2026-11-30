@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Amazon;
+using Amazon.Runtime;
 using Amazon.SimpleEmailV2;
 using Amazon.SimpleEmailV2.Model;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -175,6 +177,11 @@ public class ReportMailerTests
 
     private sealed class FakeSesClient : AmazonSimpleEmailServiceV2Client
     {
+        public FakeSesClient()
+            : base(new BasicAWSCredentials("test", "test"), RegionEndpoint.USEast1)
+        {
+        }
+
         public SendEmailRequest Request { get; private set; }
 
         public override Task<SendEmailResponse> SendEmailAsync(
