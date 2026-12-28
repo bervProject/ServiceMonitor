@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AWSSDK.EC2" Version="4.1.101.1" />
+    <PackageReference Include="AWSSDK.EC2" Version="4.1.103" />
     <PackageReference Include="AWSSDK.ECR" Version="4.1.100.1" />
     <PackageReference Include="AWSSDK.ECS" Version="4.1.101.1" />
     <PackageReference Include="AWSSDK.Lambda" Version="4.1.101.1" />
